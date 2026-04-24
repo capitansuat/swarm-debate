@@ -1,0 +1,37 @@
+# Swarm Debate Engine — Default Config
+# Each debate inherits from this template; topic-specific overrides possible.
+#
+# This config lists five provider categories the dispatcher knows how to talk
+# to. You don't need all of them. Set environment variables only for the ones
+# you actually use; the rest will be silently skipped unless a persona is
+# assigned to them.
+
+defaults:
+  max_rounds: 3
+  timeout_per_agent: 900  # seconds (high for xhigh reasoning + Gemini Pro thinking)
+  log_dir: debates        # relative to SWARM_HOME
+
+# Provider definitions. API keys pulled from env vars (api_key_env).
+# If api_key is missing for openai/gemini, the dispatcher falls back to
+# the matching CLI tool (codex, gemini) via OAuth login.
+providers:
+  ollama:
+    base_url: "http://localhost:11434/v1"
+    api_key: "ollama"
+    default_model: "gemma3:4b"
+  openai:
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    default_model: "gpt-5.4"
+  gemini:
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    api_key_env: "GEMINI_API_KEY"
+    default_model: "gemini-2.5-pro"
+  perplexity:
+    base_url: "https://api.perplexity.ai"
+    api_key_env: "PERPLEXITY_API_KEY"
+    default_model: "sonar"
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    default_model: "meta-llama/llama-3.3-70b-instruct:free"
